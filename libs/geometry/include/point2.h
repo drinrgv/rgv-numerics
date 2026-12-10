@@ -1,5 +1,5 @@
 // Point header
-
+#pragma once
 #include "vector2.h"
 
 namespace geometry {

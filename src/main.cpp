@@ -1,6 +1,7 @@
 #include "vector2.h"
 #include "vector3.h"
 #include "point2.h"
+#include "segment2.h"
 #include <iostream>
 
 int main() {
@@ -38,7 +39,12 @@ int main() {
 	std::cout << c * 2 << '\n';
 	std::cout << c / 2 << '\n';
 	
-	geometry::point2 p{2, 4};
+	geometry::point2 p1{2, 4};
+	geometry::point2 p2{3, 7};
+
+	geometry::segment2 s{p1, p2};
+
+	std::cout << s.length() << '\n';
 
 	return 0;
 }

@@ -1,102 +1,69 @@
 #include <cmath>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <vector>
-#include <functional>
 
-struct grid1D {
-  int N;
-  double h;
-  std::vector<double> x;
+struct Element1D {
+  int node1;
+  int node2;
 };
 
-struct field1D {
-  const grid1D &grid;
-  std::vector<double> values;
+struct Mesh1D {
+  std::vector<double> nodes;
+  std::vector<Element1D> elements;
 };
 
-grid1D uniformGrid1D(double a, double b, int N) {
-  grid1D grid;
-  grid.N = N;
-  grid.h = (b - a) / N;
-  grid.x.resize(N + 1);
+struct Field1D {
+  Mesh1D mesh;
+  std::vector<double> u;
+};
 
-  for (int i = 0; i <= N; i++) {
-    grid.x[i] = a + (i * grid.h);
+Mesh1D uniformMesh1D(double a, double b, int N) {
+  Mesh1D mesh;
+
+  double h = (b - a) / N;
+  mesh.nodes.resize(N + 1);
+  mesh.elements.resize(N);
+
+  mesh.nodes[0] = a;
+
+  for (int i = 1; i <= N; i++) {
+    mesh.nodes[i] = a + (i * h);
+    mesh.elements[i - 1] = Element1D{i - 1, i};
   }
 
-  return grid;
+  return mesh;
 }
 
-field1D createField(const grid1D& grid, double value) {
-  field1D field{grid, std::vector<double>(grid.N + 1, value)};
+Field1D createField(const Mesh1D &mesh, double value) {
+  Field1D field;
+  field.mesh = mesh;
+  field.u = std::vector<double>(mesh.nodes.size(), value);
 
   return field;
 }
 
-field1D createField(const grid1D& grid, std::function<double(double)> func) {
-  field1D field = createField(grid, 0.0);
+Field1D createField(const Mesh1D &mesh, std::function<double(double)> func) {
+  Field1D field = createField(mesh, 0.0);
 
-  for (int i = 0; i <= grid.N; i++) {
-    field.values[i] = func(grid.x[i]);
+  for (int i = 0; i < field.u.size(); i++) {
+    field.u[i] = func(mesh.nodes[i]);
   }
 
   return field;
-}
-
-field1D firstDerivative(const field1D &u) {
-  int N = u.grid.N;
-  double h = u.grid.h;
-
-  field1D du = createField(u.grid, 0.0);
-
-  // Left boundary
-  du.values[0] = (-3 * u.values[0] + 4 * u.values[1] - u.values[2]) / (2 * h);
-
-  // Interior points
-  for (int i = 1; i < N; i++) {
-    du.values[i] = (u.values[i + 1] - u.values[i - 1]) / (2 * h);
-  }
-
-  // Right boundary
-  du.values[N] =
-      (3 * u.values[N] - 4 * u.values[N - 1] + u.values[N - 2]) / (2 * h);
-
-  return du;
-}
-
-field1D secondDerivative(const field1D &u) {
-
-  int N = u.grid.N;
-  double h = u.grid.h;
-
-  field1D d2u = createField(u.grid, 0.0);
-  // Left boundary
-
-  // Interior points
-  for (int i = 1; i < N; i++) {
-    d2u.values[i] =
-        (u.values[i - 1] - (2 * u.values[i]) + u.values[i + 1]) / (h * h);
-  }
-
-  // Right boundary
-
-  return d2u;
 }
 
 int main() {
-  grid1D grid = uniformGrid1D(0, 10, 100);
-
-  field1D u = createField(grid, [](double x) { return std::sin(x); });
-
-  field1D du = firstDerivative(u);
+  Mesh1D mesh = uniformMesh1D(0.0, 10.0, 100);
+  Field1D field = createField(mesh, [](double x) { return std::sin(x); });
 
   std::ofstream file("results/results.csv");
 
   file << "x,u\n";
 
-  for (int i = 0; i <= grid.N; i++) {
-    file << grid.x[i] << "," << du.values[i] << "\n";
+  for (int i = 0; i < mesh.nodes.size(); i++) {
+    file << mesh.nodes[i] << "," << field.u[i] << "\n";
   }
 
   file.close();

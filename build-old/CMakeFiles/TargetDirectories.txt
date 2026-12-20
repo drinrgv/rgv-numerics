@@ -1,0 +1,5 @@
+C:/Users/20234698/projects/computational-engineering/build/CMakeFiles/main.dir
+C:/Users/20234698/projects/computational-engineering/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/20234698/projects/computational-engineering/build/CMakeFiles/ZERO_CHECK.dir
+C:/Users/20234698/projects/computational-engineering/build/libs/math/CMakeFiles/MathLibrary.dir
+C:/Users/20234698/projects/computational-engineering/build/libs/geometry/CMakeFiles/GeometryLibrary.dir

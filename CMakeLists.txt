@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.23)
 
 # Project name and programming language
-project(ComputationalEngineering LANGUAGES CXX)
+project(RGVNumerics LANGUAGES CXX)
 
 # The cpp version required
 set(CMAKE_CXX_STANDARD 23)

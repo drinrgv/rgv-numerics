@@ -1,16 +1,22 @@
 # Build directories
 build/
+build-*/
+out/
+
+# Simulation results
+results/
+
+# Editor files
+*.swp
+*.swo
 
 # Compiled files
 *.exe
-*.o
 *.obj
-*.dll
+*.o
 *.a
+*.lib
+*.dll
 
-# Simulation output
-results/
-
-# Editor temporary files
-*.swp
-*.swo
+# Compilation database
+compile_commands.json

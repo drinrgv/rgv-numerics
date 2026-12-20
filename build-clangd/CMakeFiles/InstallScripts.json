@@ -1,9 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"C:/Users/20234698/projects/rgv-numerics/build-clangd/cmake_install.cmake",
-		"C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/math/cmake_install.cmake",
-		"C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/geometry/cmake_install.cmake"
+		"C:/Users/20234698/projects/rgv-numerics/build-clangd/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

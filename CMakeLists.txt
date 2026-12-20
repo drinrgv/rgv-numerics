@@ -2,10 +2,72 @@ cmake_minimum_required(VERSION 3.23)
 
 project(RGVNumerics LANGUAGES CXX)
 
+# ========================================
+# Project configuration
+# ========================================
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(main src/main.cpp)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-target_include_directories(main PRIVATE include)
+# ========================================
+# Mesh library
+# ========================================
+
+add_library(rgv_mesh STATIC
+    src/mesh/generator1d.cpp
+)
+
+add_library(rgv::mesh ALIAS rgv_mesh)
+
+target_include_directories(rgv_mesh PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# ========================================
+# Field library
+# ========================================
+
+add_library(rgv_field STATIC
+    src/field/field1d.cpp
+)
+
+add_library(rgv::field ALIAS rgv_field)
+
+target_include_directories(rgv_field PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(rgv_field PUBLIC
+    rgv::mesh
+)
+
+# ========================================
+# FEM library
+# ========================================
+
+add_library(rgv_fem STATIC
+    src/fem/lagrange1d.cpp
+)
+
+add_library(rgv::fem ALIAS rgv_fem)
+
+target_include_directories(rgv_fem PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# ========================================
+# Main executable
+# ========================================
+
+add_executable(main
+    src/main.cpp
+)
+
+target_link_libraries(main PRIVATE
+    rgv::mesh
+    rgv::field
+    rgv::fem
+)

@@ -1,76 +1,50 @@
 #include <cmath>
-#include <cstddef>
-#include <fstream>
 #include <functional>
 #include <iostream>
-#include <vector>
-
-struct Point1 {
-  double x;
-};
-
-struct Element1D {
-  std::vector<std::size_t> nodeIDs;
-
-  std::size_t degree() const { return nodeIDs.size() - 1; }
-};
-
-struct Mesh1D {
-  std::vector<Point1> nodes;
-  std::vector<Element1D> elements;
-};
-
-struct Field1D {
-  const Mesh1D &mesh;
-  std::vector<double> u;
-};
-
-Mesh1D uniformMesh1D(double a, double b, std::size_t N, std::size_t p = 1) {
-  Mesh1D mesh;
-
-  mesh.nodes.resize((N * p) + 1);
-  mesh.elements.reserve(N);
-
-  double h = (b - a) / (mesh.nodes.size() - 1);
-
-  for (std::size_t i = 0; i < mesh.nodes.size(); ++i) {
-    mesh.nodes[i].x = a + i * h;
-  }
-
-  for (std::size_t i = 0; i < N; i++) {
-    Element1D element;
-
-    for (std::size_t j = 0; j <= p; j++) {
-      element.nodeIDs.push_back(i * p + j);
-    }
-
-    mesh.elements.push_back(element);
-  }
-
-  return mesh;
-}
-Field1D createField(const Mesh1D& mesh, double value) {
-    Field1D field{mesh, std::vector<double>(mesh.nodes.size(), value)};
-
-    return field;
-}
-
-Field1D createField(const Mesh1D& mesh,
-                    std::function<double(double)> func) {
-    Field1D field = createField(mesh, 0.0);
-
-    for (std::size_t i = 0; i < field.u.size(); ++i) {
-        field.u[i] = func(mesh.nodes[i].x);
-    }
-
-    return field;
-}
+#include <rgv/fem/lagrange1d.hpp>
+#include <rgv/field/field1d.hpp>
+#include <rgv/mesh/generator1d.hpp>
 
 int main() {
-  Mesh1D mesh = uniformMesh1D(0.0, 10.0, 100);
-  Field1D field = createField(mesh, [](double x) { return std::sin(x); });
+  rgv::mesh::Mesh1D mesh = rgv::mesh::uniformMesh1D(0.0, 10.0, 100);
+  rgv::field::Field1D field =
+      rgv::field::createField(mesh, [](double x) { return std::sin(x); });
 
-  std::ofstream file("results/results.csv");
+  for (int i = 0; i <= 2; ++i) {
+    for (int j = 0; j <= 2; ++j) {
+      double xi = rgv::fem::referenceNode1D(j, 2);
+
+      std::cout << rgv::fem::lagrange1D(i, 2, xi) << " ";
+    }
+
+    std::cout << '\n';
+  }
+
+  // partition of unity test
+
+  std::size_t p = 2;
+  double tolerance = 1e-12;
+
+  for (int j = 0; j <= 20; ++j) {
+    double xi = -1.0 + j * 0.1;
+    double sum = 0.0;
+
+    for (std::size_t i = 0; i <= p; ++i) {
+      sum += rgv::fem::lagrange1D(i, p, xi);
+    }
+
+    double error = std::abs(sum - 1.0);
+
+    std::cout << "xi = " << xi << " | sum = " << sum << " | error = " << error
+              << '\n';
+
+    if (error > tolerance) {
+      std::cout << "Test failed!\n";
+      return 1;
+    }
+  }
+
+  std::cout << "Partition of unity test passed!\n";
 
   return 0;
 }

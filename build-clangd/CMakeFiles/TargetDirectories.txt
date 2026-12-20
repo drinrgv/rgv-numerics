@@ -1,9 +1,4 @@
+C:/Users/20234698/projects/rgv-numerics/build-clangd/CMakeFiles/rgv_mesh.dir
 C:/Users/20234698/projects/rgv-numerics/build-clangd/CMakeFiles/main.dir
 C:/Users/20234698/projects/rgv-numerics/build-clangd/CMakeFiles/edit_cache.dir
 C:/Users/20234698/projects/rgv-numerics/build-clangd/CMakeFiles/rebuild_cache.dir
-C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/math/CMakeFiles/MathLibrary.dir
-C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/math/CMakeFiles/edit_cache.dir
-C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/math/CMakeFiles/rebuild_cache.dir
-C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/geometry/CMakeFiles/GeometryLibrary.dir
-C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/geometry/CMakeFiles/edit_cache.dir
-C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/geometry/CMakeFiles/rebuild_cache.dir

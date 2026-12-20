@@ -1,32 +1,14 @@
 [
 {
   "directory": "C:/Users/20234698/projects/rgv-numerics/build-clangd",
-  "command": "\"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\cl.exe\"  /nologo /TP -IC:\\Users\\20234698\\projects\\rgv-numerics\\libs\\math\\include -IC:\\Users\\20234698\\projects\\rgv-numerics\\libs\\geometry\\include /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++latest -MDd /FoCMakeFiles\\main.dir\\src\\main.cpp.obj /FdCMakeFiles\\main.dir\\ /FS -c C:\\Users\\20234698\\projects\\rgv-numerics\\src\\main.cpp",
+  "command": "C:\\ProgramData\\mingw64\\mingw64\\bin\\c++.exe -IC:/Users/20234698/projects/rgv-numerics/include -std=c++23 -o CMakeFiles\\rgv_mesh.dir\\src\\mesh\\generator1d.cpp.obj -c C:\\Users\\20234698\\projects\\rgv-numerics\\src\\mesh\\generator1d.cpp",
+  "file": "C:/Users/20234698/projects/rgv-numerics/src/mesh/generator1d.cpp",
+  "output": "C:/Users/20234698/projects/rgv-numerics/build-clangd/CMakeFiles/rgv_mesh.dir/src/mesh/generator1d.cpp.obj"
+},
+{
+  "directory": "C:/Users/20234698/projects/rgv-numerics/build-clangd",
+  "command": "C:\\ProgramData\\mingw64\\mingw64\\bin\\c++.exe -IC:/Users/20234698/projects/rgv-numerics/include -std=c++23 -o CMakeFiles\\main.dir\\src\\main.cpp.obj -c C:\\Users\\20234698\\projects\\rgv-numerics\\src\\main.cpp",
   "file": "C:/Users/20234698/projects/rgv-numerics/src/main.cpp",
   "output": "C:/Users/20234698/projects/rgv-numerics/build-clangd/CMakeFiles/main.dir/src/main.cpp.obj"
-},
-{
-  "directory": "C:/Users/20234698/projects/rgv-numerics/build-clangd",
-  "command": "\"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\cl.exe\"  /nologo /TP -IC:\\Users\\20234698\\projects\\rgv-numerics\\libs\\math\\include /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++latest -MDd /Folibs\\math\\CMakeFiles\\MathLibrary.dir\\src\\vector2.cpp.obj /Fdlibs\\math\\CMakeFiles\\MathLibrary.dir\\MathLibrary.pdb /FS -c C:\\Users\\20234698\\projects\\rgv-numerics\\libs\\math\\src\\vector2.cpp",
-  "file": "C:/Users/20234698/projects/rgv-numerics/libs/math/src/vector2.cpp",
-  "output": "C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/math/CMakeFiles/MathLibrary.dir/src/vector2.cpp.obj"
-},
-{
-  "directory": "C:/Users/20234698/projects/rgv-numerics/build-clangd",
-  "command": "\"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\cl.exe\"  /nologo /TP -IC:\\Users\\20234698\\projects\\rgv-numerics\\libs\\math\\include /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++latest -MDd /Folibs\\math\\CMakeFiles\\MathLibrary.dir\\src\\vector3.cpp.obj /Fdlibs\\math\\CMakeFiles\\MathLibrary.dir\\MathLibrary.pdb /FS -c C:\\Users\\20234698\\projects\\rgv-numerics\\libs\\math\\src\\vector3.cpp",
-  "file": "C:/Users/20234698/projects/rgv-numerics/libs/math/src/vector3.cpp",
-  "output": "C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/math/CMakeFiles/MathLibrary.dir/src/vector3.cpp.obj"
-},
-{
-  "directory": "C:/Users/20234698/projects/rgv-numerics/build-clangd",
-  "command": "\"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\cl.exe\"  /nologo /TP -IC:\\Users\\20234698\\projects\\rgv-numerics\\libs\\geometry\\include -IC:\\Users\\20234698\\projects\\rgv-numerics\\libs\\math\\include /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++latest -MDd /Folibs\\geometry\\CMakeFiles\\GeometryLibrary.dir\\src\\point2.cpp.obj /Fdlibs\\geometry\\CMakeFiles\\GeometryLibrary.dir\\GeometryLibrary.pdb /FS -c C:\\Users\\20234698\\projects\\rgv-numerics\\libs\\geometry\\src\\point2.cpp",
-  "file": "C:/Users/20234698/projects/rgv-numerics/libs/geometry/src/point2.cpp",
-  "output": "C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/geometry/CMakeFiles/GeometryLibrary.dir/src/point2.cpp.obj"
-},
-{
-  "directory": "C:/Users/20234698/projects/rgv-numerics/build-clangd",
-  "command": "\"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx86\\x86\\cl.exe\"  /nologo /TP -IC:\\Users\\20234698\\projects\\rgv-numerics\\libs\\geometry\\include -IC:\\Users\\20234698\\projects\\rgv-numerics\\libs\\math\\include /DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++latest -MDd /Folibs\\geometry\\CMakeFiles\\GeometryLibrary.dir\\src\\segment2.cpp.obj /Fdlibs\\geometry\\CMakeFiles\\GeometryLibrary.dir\\GeometryLibrary.pdb /FS -c C:\\Users\\20234698\\projects\\rgv-numerics\\libs\\geometry\\src\\segment2.cpp",
-  "file": "C:/Users/20234698/projects/rgv-numerics/libs/geometry/src/segment2.cpp",
-  "output": "C:/Users/20234698/projects/rgv-numerics/build-clangd/libs/geometry/CMakeFiles/GeometryLibrary.dir/src/segment2.cpp.obj"
 }
 ]

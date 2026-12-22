@@ -1,28 +1,74 @@
 #include <cmath>
+#include <fstream>
 #include <functional>
 #include <iostream>
 #include <rgv/fem/lagrange1d.hpp>
 #include <rgv/field/field1d.hpp>
+#include <rgv/math/gauss_legendre.hpp>
 #include <rgv/mesh/generator1d.hpp>
+#include <string>
 
-int main() {
-  rgv::mesh::Mesh1D mesh = rgv::mesh::uniformMesh1D(0.0, 10.0, 100);
-  rgv::field::Field1D field =
-      rgv::field::createField(mesh, [](double x) { return std::sin(x); });
+struct Table {
+  std::vector<std::string> headers;
+  std::vector<std::vector<double>> data;
+};
 
-  for (int i = 0; i <= 2; ++i) {
-    for (int j = 0; j <= 2; ++j) {
-      double xi = rgv::fem::referenceNode1D(j, 2);
+void writeCSV(const std::string &filename, const Table &table) {
+  std::ofstream file(filename);
 
-      std::cout << rgv::fem::lagrange1D(i, 2, xi) << " ";
-    }
-
-    std::cout << '\n';
+  if (!file) {
+    std::cerr << "Failed to open file\n";
+    return;
   }
 
-  // partition of unity test
+  for (std::size_t i = 0; i < table.headers.size(); i++) {
+    if (i > 0)
+      file << ",";
 
-  std::size_t p = 2;
+    file << table.headers[i];
+  }
+
+  file << "\n";
+
+  for (const auto &row : table.data) {
+    for (std::size_t i = 0; i < row.size(); i++) {
+      if (i > 0)
+        file << ",";
+
+      file << row[i];
+    }
+
+    file << "\n";
+  }
+}
+
+Table sampleShapeFunctions1D(std::size_t p, std::size_t samples) {
+  Table table;
+
+  table.headers.push_back("xi");
+
+  for (std::size_t i = 0; i <= p; i++) {
+    table.headers.push_back("N" + std::to_string(i));
+  }
+
+  for (int j = 0; j <= samples; j++) {
+    double xi = -1.0 + (j * (2.0 / samples));
+
+    std::vector<double> row = {xi};
+
+    for (std::size_t i = 0; i <= p; i++) {
+      double N = rgv::fem::lagrange1D(i, p, xi);
+
+      row.push_back(N);
+    }
+
+    table.data.push_back(row);
+  }
+
+  return table;
+}
+
+int partitionOfUnityTest(std::size_t p) {
   double tolerance = 1e-12;
 
   for (int j = 0; j <= 20; ++j) {
@@ -45,6 +91,33 @@ int main() {
   }
 
   std::cout << "Partition of unity test passed!\n";
+
+  return 0;
+}
+
+void printReferenceStiffness1D(std::vector<std::vector<double>> K, std::size_t p) {
+  for (std::size_t i = 0; i <= p; ++i) {
+    for (std::size_t j = 0; j <= p; ++j) {
+      std::cout << K[i][j] << " ";
+    }
+    std::cout << '\n';
+  }
+}
+
+int main() {
+  rgv::mesh::Mesh1D mesh = rgv::mesh::uniformMesh1D(0.0, 10.0, 100);
+  rgv::field::Field1D field =
+      rgv::field::createField(mesh, [](double x) { return std::sin(x); });
+
+  Table shapes = sampleShapeFunctions1D(2, 500);
+
+  writeCSV("./results/shape.csv", shapes);
+
+  std::size_t p = 2;
+
+  std::vector<std::vector<double>> K = rgv::fem::referenceStiffness1D(p);
+
+  printReferenceStiffness1D(K, p);
 
   return 0;
 }

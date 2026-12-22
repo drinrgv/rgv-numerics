@@ -33,7 +33,7 @@ inline std::span<const QuadraturePoint1D> gaussLegendre1D(std::size_t n) {
 
 template <typename F>
 double integrate(F func, std::size_t n) {
-  auto points = rgv::math::gaussLegendre1D(2);
+  auto points = rgv::math::gaussLegendre1D(n);
 
   double integral = 0.0;
 

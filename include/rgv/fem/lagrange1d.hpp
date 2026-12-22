@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <rgv/math/gauss_legendre.hpp>
+#include <rgv/mesh/mesh1d.hpp>
 #include <vector>
 
 namespace rgv::fem {
@@ -44,4 +45,8 @@ std::vector<double> elementLoad1D(std::size_t p, double x1, double x2, F f,
 
   return F_vector;
 }
+
+void applyDirichlet(std::vector<std::vector<double>> &K, std::vector<double> &F, std::size_t node, double value);
+
+double evaluateSolution1D(const rgv::mesh::Element1D &element, const std::vector<double> u, double xi);
 } // namespace rgv::fem

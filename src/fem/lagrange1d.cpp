@@ -90,4 +90,38 @@ std::vector<std::vector<double>> elementStiffness1D(std::size_t p, double x1,
 double mapToPhysical1D(double xi, double x1, double x2) {
   return ((1.0-xi)/2.0)*x1 + (((1.0+xi)/2.0)*x2);
 }
+
+void applyDirichlet(std::vector<std::vector<double>> &K, std::vector<double> &F, std::size_t node, double value) {
+  std::size_t n = F.size();
+
+  for (std::size_t i = 0; i < n; i++) {
+    F[i] = F[i] - (K[i][node] * value);
+
+    K[node][i] = 0.0;
+    K[i][node] = 0.0;
+  }
+
+  K[node][node] = 1.0;
+  F[node] = value;
+}
+
+double evaluateSolution1D(const rgv::mesh::Element1D &element, const std::vector<double> u, double xi) {
+  double uh = 0.0;
+
+  std::size_t p = element.degree();
+
+  for (std::size_t i = 0; i <= p; ++i) {
+
+    // Retrieve the global node index I
+    std::size_t I = element.nodeIDs[i];
+
+    // Evaluate the shape function Ni
+    double Ni = rgv::fem::lagrange1D(i, p, xi);
+
+    // Accumulate the contribution to uh
+    uh += u[I] * Ni;
+  }
+
+  return uh;
+}
 } // namespace rgv::fem

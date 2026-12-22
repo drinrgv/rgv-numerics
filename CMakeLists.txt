@@ -10,6 +10,21 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# ========================================
+# Math library
+# ========================================
+
+add_library(rgv_math STATIC
+    src/math/linear_solver.cpp
+)
+
+add_library(rgv::math ALIAS rgv_math)
+
+target_include_directories(rgv_math PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ========================================
@@ -67,6 +82,7 @@ add_executable(main
 )
 
 target_link_libraries(main PRIVATE
+    rgv::math
     rgv::mesh
     rgv::field
     rgv::fem

@@ -61,8 +61,8 @@ std::vector<std::vector<double>> referenceStiffness1D(std::size_t p) {
   for (std::size_t i = 0; i <= p; i++) {
     for (std::size_t j = 0; j <= p; j++) {
       auto product = [i, j, p](double xi) {
-        return (rgv::fem::lagrangeDerivative1D(i, p, xi) *
-                rgv::fem::lagrangeDerivative1D(j, p, xi));
+        return (lagrangeDerivative1D(i, p, xi) *
+                lagrangeDerivative1D(j, p, xi));
       };
 
       K[i][j] = rgv::math::integrate(product, p);
@@ -70,5 +70,24 @@ std::vector<std::vector<double>> referenceStiffness1D(std::size_t p) {
   }
 
   return K;
+}
+
+double jacobian1D(double x1, double x2) { return (x2 - x1) / 2.0; }
+
+std::vector<std::vector<double>> elementStiffness1D(std::size_t p, double x1,
+                                                    double x2) {
+  std::vector<std::vector<double>> K = referenceStiffness1D(p);
+
+  for (std::size_t i = 0; i <= p; i++) {
+    for (std::size_t j = 0; j <= p; j++) {
+      K[i][j] *= (1 / jacobian1D(x1, x2));
+    }
+  }
+
+  return K;
+}
+
+double mapToPhysical1D(double xi, double x1, double x2) {
+  return ((1.0-xi)/2.0)*x1 + (((1.0+xi)/2.0)*x2);
 }
 } // namespace rgv::fem

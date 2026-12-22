@@ -95,7 +95,8 @@ int partitionOfUnityTest(std::size_t p) {
   return 0;
 }
 
-void printReferenceStiffness1D(std::vector<std::vector<double>> K, std::size_t p) {
+void printReferenceStiffness1D(std::vector<std::vector<double>> K,
+                               std::size_t p) {
   for (std::size_t i = 0; i <= p; ++i) {
     for (std::size_t j = 0; j <= p; ++j) {
       std::cout << K[i][j] << " ";
@@ -115,9 +116,16 @@ int main() {
 
   std::size_t p = 2;
 
-  std::vector<std::vector<double>> K = rgv::fem::referenceStiffness1D(p);
+  double x1 = 0.0;
+  double x2 = 0.5;
 
-  printReferenceStiffness1D(K, p);
+  auto f = [](double x) { return x; };
+
+  std::vector<double> F = rgv::fem::elementLoad1D(p, x1, x2, f, 2);
+
+  for (double value : F) {
+    std::cout << value << '\n';
+  }
 
   return 0;
 }

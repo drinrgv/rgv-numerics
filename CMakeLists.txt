@@ -65,6 +65,11 @@ target_link_libraries(rgv_field PUBLIC
 
 add_library(rgv_fem STATIC
     src/fem/lagrange1d.cpp
+    src/fem/boundary.cpp
+    src/fem/assembly1d.ccp
+    src/fem/element1d.cpp
+    src/fem/mapping1d.cpp
+    src/fem/evaluation.cpp
 )
 
 add_library(rgv::fem ALIAS rgv_fem)
@@ -72,6 +77,19 @@ add_library(rgv::fem ALIAS rgv_fem)
 target_include_directories(rgv_fem PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+# ========================================
+# FEM library
+# ========================================
+
+#add_library(rgv_io STATIC
+#)
+
+#add_library(rgv::io ALIAS rgv_io)
+
+#target_include_directories(rgv_io PUBLIC
+#    ${CMAKE_CURRENT_SOURCE_DIR}/include
+#)
 
 # ========================================
 # Main executable

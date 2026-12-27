@@ -11,7 +11,7 @@ std::vector<double> gaussianElimination(std::vector<std::vector<double>> A,
                                         std::vector<double> b) {
   std::size_t n = A.size();
 
-  for (std::size_t k = 0; k < n - 1; k++) {
+  for (std::size_t k = 0; k + 1 < n; k++) {
 
     std::size_t pivot = k;
 
@@ -50,6 +50,10 @@ std::vector<double> gaussianElimination(std::vector<std::vector<double>> A,
 
     for (std::size_t j = i + 1; j < n; ++j) {
       sum += A[i][j] * x[j];
+    }
+
+    if (A[i][i] == 0.0) {
+      throw std::runtime_error("Singular matrix");
     }
 
     x[i] = (b[i] - sum) / A[i][i];

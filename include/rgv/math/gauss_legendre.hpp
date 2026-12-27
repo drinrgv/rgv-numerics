@@ -9,12 +9,12 @@ struct QuadraturePoint1D {
   double weight;
 };
 
-static constexpr QuadraturePoint1D one[] = {{0.0, 2.0}};
+inline constexpr QuadraturePoint1D one[] = {{0.0, 2.0}};
 
-static constexpr QuadraturePoint1D two[] = {{-0.5773502691896257, 1.0},
+inline constexpr QuadraturePoint1D two[] = {{-0.5773502691896257, 1.0},
                                             {0.5773502691896257, 1.0}};
 
-static constexpr QuadraturePoint1D three[] = {{-0.7745966692414834, 5.0 / 9.0},
+inline constexpr QuadraturePoint1D three[] = {{-0.7745966692414834, 5.0 / 9.0},
                                               {0.0, 8.0 / 9.0},
                                               {0.7745966692414834, 5.0 / 9.0}};
 

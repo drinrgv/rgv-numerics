@@ -1,107 +1,53 @@
 cmake_minimum_required(VERSION 3.23)
-
 project(RGVNumerics LANGUAGES CXX)
-
-# ========================================
-# Project configuration
-# ========================================
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# ========================================
-# Math library
-# ========================================
+# Each module exposes its headers and an rgv::name alias.
+function(rgv_add_library name)
+    add_library(rgv_${name} STATIC ${ARGN})
+    add_library(rgv::${name} ALIAS rgv_${name})
+    target_include_directories(rgv_${name} PUBLIC "${PROJECT_SOURCE_DIR}/include")
+endfunction()
 
-add_library(rgv_math STATIC
+rgv_add_library(math
+    src/math/gauss_legendre.cpp
     src/math/linear_solver.cpp
 )
 
-add_library(rgv::math ALIAS rgv_math)
-
-target_include_directories(rgv_math PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-
-
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-# ========================================
-# Mesh library
-# ========================================
-
-add_library(rgv_mesh STATIC
+rgv_add_library(mesh
     src/mesh/generator1d.cpp
 )
 
-add_library(rgv::mesh ALIAS rgv_mesh)
-
-target_include_directories(rgv_mesh PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-
-# ========================================
-# Field library
-# ========================================
-
-add_library(rgv_field STATIC
+rgv_add_library(field
     src/field/field1d.cpp
 )
+target_link_libraries(rgv_field PUBLIC rgv::mesh)
 
-add_library(rgv::field ALIAS rgv_field)
-
-target_include_directories(rgv_field PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-
-target_link_libraries(rgv_field PUBLIC
-    rgv::mesh
-)
-
-# ========================================
-# FEM library
-# ========================================
-
-add_library(rgv_fem STATIC
-    src/fem/lagrange1d.cpp
+# assemblePoisson1D is a template defined in assembly1D.hpp.
+rgv_add_library(fem
     src/fem/boundary.cpp
-    src/fem/assembly1d.ccp
     src/fem/element1d.cpp
+    src/fem/evaluation1d.cpp
+    src/fem/lagrange1d.cpp
     src/fem/mapping1d.cpp
-    src/fem/evaluation.cpp
 )
+target_link_libraries(rgv_fem PUBLIC rgv::math rgv::mesh)
 
-add_library(rgv::fem ALIAS rgv_fem)
-
-target_include_directories(rgv_fem PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
+rgv_add_library(io
+    src/io/csv.cpp
+    src/io/printing.cpp
 )
+target_link_libraries(rgv_io PUBLIC rgv::math rgv::mesh)
 
-# ========================================
-# FEM library
-# ========================================
-
-#add_library(rgv_io STATIC
-#)
-
-#add_library(rgv::io ALIAS rgv_io)
-
-#target_include_directories(rgv_io PUBLIC
-#    ${CMAKE_CURRENT_SOURCE_DIR}/include
-#)
-
-# ========================================
-# Main executable
-# ========================================
-
-add_executable(main
-    src/main.cpp
-)
-
+add_executable(main src/main.cpp)
 target_link_libraries(main PRIVATE
+    rgv::fem
+    rgv::field
+    rgv::io
     rgv::math
     rgv::mesh
-    rgv::field
-    rgv::fem
 )

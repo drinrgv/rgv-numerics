@@ -1,5 +1,3 @@
-#pragma once
-
 #include <rgv/fem/evaluation1d.hpp>
 #include <rgv/fem/lagrange1d.hpp>
 

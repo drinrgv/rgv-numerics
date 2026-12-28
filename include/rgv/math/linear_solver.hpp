@@ -1,10 +1,8 @@
 #pragma once
 
-#include <vector>
+#include <rgv/math/types.hpp>
 
 namespace rgv::math {
 
-std::vector<double> gaussianElimination(std::vector<std::vector<double>> A,
-                                        std::vector<double> b);
-
+Vector gaussianElimination(LinearSystem linearSystem);
 } // namespace rgv::math

@@ -1,5 +1,3 @@
-#pragma once
-
 #include <rgv/fem/mapping1d.hpp>
 
 namespace rgv::fem {

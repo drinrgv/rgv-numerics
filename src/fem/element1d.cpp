@@ -1,5 +1,3 @@
-#pragma once
-
 #include <rgv/fem/element1D.hpp>
 
 namespace rgv::fem {

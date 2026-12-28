@@ -1,5 +1,3 @@
-#pragma once
-
 #include <rgv/fem/boundary.hpp>
 
 namespace rgv::fem {

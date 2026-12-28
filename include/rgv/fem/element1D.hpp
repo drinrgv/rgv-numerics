@@ -2,7 +2,7 @@
 
 #include <rgv/math/types.hpp>
 #include <rgv/fem/mapping1d.hpp>
-#include <rgv/fem/lagrange1D.hpp>
+#include <rgv/fem/lagrange1d.hpp>
 
 namespace rgv::fem {
 rgv::math::Matrix referenceStiffness1D(std::size_t p);

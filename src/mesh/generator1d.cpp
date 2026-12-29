@@ -57,3 +57,31 @@ Mesh1D uniformMesh1D(double a, double b,
 }
 
 } // namespace rgv::mesh
+
+namespace rgv::fvm {
+Mesh1D uniformGrid1D(double A, double B, std::size_t N) {
+  if (N == 0) {
+    throw std::invalid_argument("N needs to be greater than zero");
+  }
+
+  if (A >= B) {
+    throw std::invalid_argument("B needs to be bigger than A");
+  }
+
+  Mesh1D mesh;
+
+  mesh.cellCenters.resize(N);
+  mesh.faceCoordinates.resize(N + 1);
+
+  const double cellWidth = (B - A) / N;
+
+  for (std::size_t i = 0; i < N; i++) {
+    mesh.cellCenters[i] = A + (i + 0.5) * cellWidth;
+    mesh.faceCoordinates[i] = A + i * cellWidth;
+  }
+
+  mesh.faceCoordinates[N] = B;
+
+  return mesh;
+}
+}

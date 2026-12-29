@@ -11,4 +11,7 @@ struct LinearSystem {
     Matrix A;
     Vector b;
 };
+
+Matrix zerosMatrix(std::size_t rows, std::size_t columns);
+Vector zerosVector(std::size_t N);
 }

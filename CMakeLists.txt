@@ -16,6 +16,7 @@ endfunction()
 rgv_add_library(math
     src/math/gauss_legendre.cpp
     src/math/linear_solver.cpp
+    src/math/types.cpp
 )
 
 rgv_add_library(mesh
@@ -37,6 +38,12 @@ rgv_add_library(fem
 )
 target_link_libraries(rgv_fem PUBLIC rgv::math rgv::mesh)
 
+rgv_add_library(fvm
+    src/fvm/diffusion_1d.cpp
+    src/fvm/source.cpp
+)
+target_link_libraries(rgv_fvm PUBLIC rgv::math rgv::mesh)
+
 rgv_add_library(io
     src/io/csv.cpp
     src/io/printing.cpp
@@ -50,4 +57,5 @@ target_link_libraries(main PRIVATE
     rgv::io
     rgv::math
     rgv::mesh
+    rgv::fvm
 )
